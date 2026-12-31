@@ -1,0 +1,37 @@
+<section class="list-card">
+  <h2>הרשימה שלי</h2>
+
+  <form class="add-form" (ngSubmit)="addItem()">
+    <input
+      type="text"
+      name="newItem"
+      [(ngModel)]="newItemText"
+      placeholder="הוסף פריט חדש"
+      aria-label="טקסט לפריט חדש"
+    />
+    <button type="submit">הוסף</button>
+  </form>
+
+  @if (items().length === 0) {
+    <p class="empty">אין פריטים ברשימה</p>
+  } @else {
+    <ul class="items">
+      @for (item of items(); track item.id) {
+        <li class="item" [class.done]="item.done">
+          <label>
+            <input
+              type="checkbox"
+              [checked]="item.done"
+              (change)="toggleItem(item.id)"
+              [attr.aria-label]="'סמן כבוצע: ' + item.text"
+            />
+            <span>{{ item.text }}</span>
+          </label>
+          <button type="button" class="delete" (click)="removeItem(item.id)">מחק</button>
+        </li>
+      }
+    </ul>
+  }
+
+  <p class="summary">סה״כ: {{ items().length }} פריטים</p>
+</section>
